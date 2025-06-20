@@ -1,0 +1,36 @@
+unit Main;
+
+interface
+
+uses
+  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
+  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs, FMX.StdCtrls,
+  FMX.Controls.Presentation, System.ImageList, FMX.ImgList, FMX.TabControl,
+  FMX.Objects;
+
+type
+  TFormMain = class(TForm)
+    PnlBackGroud: TPanel;
+    StyleBook1: TStyleBook;
+    Button1: TButton;
+    Panel1: TPanel;
+    Label1: TLabel;
+    Image1: TImage;
+    TabControl1: TTabControl;
+    TabItem1: TTabItem;
+    TabItem2: TTabItem;
+    ImageList1: TImageList;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FormMain: TFormMain;
+
+implementation
+
+{$R *.fmx}
+
+end.

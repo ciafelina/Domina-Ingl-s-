@@ -1,0 +1,155 @@
+unit Main;
+
+interface
+
+uses
+  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
+  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs, FMX.StdCtrls,
+  FMX.Controls.Presentation, System.ImageList, FMX.ImgList, FMX.TabControl,
+  FMX.Objects, FMX.Layouts, System.Actions, FMX.ActnList, FMX.Memo.Types,
+  FMX.ScrollBox, FMX.Memo, FMX.Effects, TextoProcesso, System.Generics.Collections;
+
+type
+  TFormMain = class(TForm)
+    PnlBackGroud: TPanel;
+    StyleBook1: TStyleBook;
+    ImageList1: TImageList;
+    Rectangle1: TRectangle;
+    LabNav: TLayout;
+    Rectangle2: TRectangle;
+    GridPanelLayout1: TGridPanelLayout;
+    BtnConverteTexto: TCornerButton;
+    BtnVocabulario: TCornerButton;
+    TabControl1: TTabControl;
+    TabItem1: TTabItem;
+    TabItem2: TTabItem;
+    Rectangle4: TRectangle;
+    Rectangle3: TRectangle;
+    Rectangle5: TRectangle;
+    ActionList1: TActionList;
+    Action1: TAction;
+    AcTab1: TChangeTabAction;
+    Label1: TLabel;
+    Image1: TImage;
+    Label3: TLabel;
+    MemoTextoIngles: TMemo;
+    BtnGeraQuiz: TButton;
+    Label2: TLabel;
+    Image2: TImage;
+    Label4: TLabel;
+    PalavraChave: TLabel;
+    BtnResposta1: TButton;
+    BtnResposta3: TButton;
+    BtnResposta2: TButton;
+    ShadowEffect1: TShadowEffect;
+    ShadowEffect2: TShadowEffect;
+    ShadowEffect3: TShadowEffect;
+    ShadowEffect4: TShadowEffect;
+    Contador: TLabel;
+    NameRespostaAnterior: TLabel;
+    procedure BtnConverteTextoClick(Sender: TObject);
+    procedure BtnVocabularioClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure BtnGeraQuizClick(Sender: TObject);
+  private
+    { Private declarations }
+    FProcessor: TTextoProcesso; // Nossa variável
+    procedure AtualizarSelecaoMenu(BotaoSelecionado: TCornerButton);
+  public
+    { Public declarations }
+  end;
+
+var
+  FormMain: TFormMain;
+
+implementation
+
+
+const
+  // Índices do ImageList para o botão de Texto
+  cIdxTextoInativo = 0;
+  cIdxTextoAtivo = 2;
+
+  // Índices do ImageList para o botão de Vocabulário
+  cIdxVocabularioInativo = 1;
+  cIdxVocabularioAtivo = 3;
+
+{$R *.fmx}
+
+procedure TFormMain.AtualizarSelecaoMenu(BotaoSelecionado: TCornerButton);
+begin
+  // 1. Primeiro, coloca TODOS os botões no estado INATIVO
+  BtnConverteTexto.ImageIndex := cIdxTextoInativo;
+  BtnVocabulario.ImageIndex := cIdxVocabularioInativo;
+  // Se você adicionar mais botões no futuro, apenas adicione a linha para desativá-los aqui.
+
+  // 2. Agora, ativa APENAS o botão que foi selecionado
+  if BotaoSelecionado = BtnConverteTexto then
+    BtnConverteTexto.ImageIndex := cIdxTextoAtivo
+  else if BotaoSelecionado = BtnVocabulario then
+    BtnVocabulario.ImageIndex := cIdxVocabularioAtivo;
+end;
+
+procedure TFormMain.BtnConverteTextoClick(Sender: TObject);
+begin
+  AtualizarSelecaoMenu(Sender as TCornerButton);
+  //TabControl1.GotoVisibleTab(0);
+  AcTab1.Execute;
+end;
+
+procedure TFormMain.BtnGeraQuizClick(Sender: TObject);
+var
+  TextoMemo: string;
+  Palavra: string;
+  QuizVocabulario: TVocabularioDicionario;
+  LPair: TPair<string, string>; // Para iterar sobre o dicionário
+begin
+  TextoMemo := MemoTextoIngles.Text;
+
+  if TextoMemo.IsEmpty then
+  begin
+    ShowMessage('Por favor, insira um texto no campo.');
+    Exit;
+  end;
+
+  // Chama o nosso processador para fazer todo o trabalho pesado!
+  QuizVocabulario := FProcessor.ExtraiQuizVocabulario(TextoMemo);
+
+  // --- Apenas para teste: Vamos exibir o resultado ---
+  try // **IMPORTANTE:** Use try..finally para garantir que o dicionário será liberado
+    MemoTextoIngles.Lines.Clear;
+    MemoTextoIngles.Lines.Add('--- VOCABULÁRIO PARA O QUIZ ---');
+    MemoTextoIngles.Lines.Add('');
+
+    // Itera sobre cada par (chave/valor) no dicionário retornado
+    for LPair in QuizVocabulario do
+    begin
+      MemoTextoIngles.Lines.Add(Format('%s  ->  %s', [LPair.Key, LPair.Value]));
+    end;
+
+    ShowMessage(Format('%d palavras encontradas para o quiz!', [QuizVocabulario.Count]));
+  finally
+    QuizVocabulario.Free; // Libera a memória do dicionário que foi criado na função
+  end;
+
+end;
+
+procedure TFormMain.BtnVocabularioClick(Sender: TObject);
+begin
+  AtualizarSelecaoMenu(Sender as TCornerButton);
+  TabControl1.GotoVisibleTab(1);
+  //AcTab1.Execute;
+end;
+
+procedure TFormMain.FormCreate(Sender: TObject);
+begin
+  FProcessor := TTextoProcesso.Create;
+end;
+
+procedure TFormMain.FormDestroy(Sender: TObject);
+begin
+  FProcessor.Free;
+end;
+
+end.

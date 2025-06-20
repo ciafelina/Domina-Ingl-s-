@@ -1,0 +1,71 @@
+unit Main;
+
+interface
+
+uses
+  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
+  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs, FMX.StdCtrls,
+  FMX.Controls.Presentation, System.ImageList, FMX.ImgList, FMX.TabControl,
+  FMX.Objects, FMX.Layouts;
+
+type
+  TFormMain = class(TForm)
+    PnlBackGroud: TPanel;
+    StyleBook1: TStyleBook;
+    ImageList1: TImageList;
+    Rectangle1: TRectangle;
+    LabNav: TLayout;
+    Rectangle2: TRectangle;
+    GridPanelLayout1: TGridPanelLayout;
+    BtnConverteTexto: TCornerButton;
+    BtnVocabulario: TCornerButton;
+    procedure BtnConverteTextoClick(Sender: TObject);
+    procedure BtnVocabularioClick(Sender: TObject);
+  private
+    { Private declarations }
+    procedure AtualizarSelecaoMenu(BotaoSelecionado: TCornerButton);
+  public
+    { Public declarations }
+  end;
+
+var
+  FormMain: TFormMain;
+
+implementation
+
+const
+  // Índices do ImageList para o botão de Texto
+  cIdxTextoInativo = 0;
+  cIdxTextoAtivo = 2;
+
+  // Índices do ImageList para o botão de Vocabulário
+  cIdxVocabularioInativo = 1;
+  cIdxVocabularioAtivo = 3;
+
+{$R *.fmx}
+
+procedure TFormMain.AtualizarSelecaoMenu(BotaoSelecionado: TCornerButton);
+begin
+  // 1. Primeiro, coloca TODOS os botões no estado INATIVO
+  BtnConverteTexto.ImageIndex := cIdxTextoInativo;
+  BtnVocabulario.ImageIndex := cIdxVocabularioInativo;
+  // Se você adicionar mais botões no futuro, apenas adicione a linha para desativá-los aqui.
+
+  // 2. Agora, ativa APENAS o botão que foi selecionado
+  if BotaoSelecionado = BtnConverteTexto then
+    BtnConverteTexto.ImageIndex := cIdxTextoAtivo
+  else if BotaoSelecionado = BtnVocabulario then
+    BtnVocabulario.ImageIndex := cIdxVocabularioAtivo;
+end;
+
+procedure TFormMain.BtnConverteTextoClick(Sender: TObject);
+begin
+  AtualizarSelecaoMenu(Sender as TCornerButton);
+end;
+
+procedure TFormMain.BtnVocabularioClick(Sender: TObject);
+begin
+  AtualizarSelecaoMenu(Sender as TCornerButton);
+end;
+
+end.

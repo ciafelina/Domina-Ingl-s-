@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2025/06/18 22:46:49.000.919,=C:\Users\Administrador\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/06/18 23:08:39.000.189,C:\Users\Administrador\Desktop\Domina Inglês\Units\Main.fmx=C:\Users\Administrador\Documents\Embarcadero\Studio\Projects\Unit1.fmx</Transaction>
+    <Transaction>2025/06/18 23:08:39.000.189,C:\Users\Administrador\Desktop\Domina Inglês\Units\Main.pas=C:\Users\Administrador\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/06/18 23:09:09.000.244,C:\Users\Administrador\Desktop\Domina Inglês\EXE\DominaIngles.dproj=C:\Users\Administrador\Documents\Embarcadero\Studio\Projects\Project1.dproj</Transaction>
+    <Transaction>2025/06/19 14:39:50.000.834,=C:\Users\Administrador\Desktop\Domina Inglês\EXE\Unit1.pas</Transaction>
+    <Transaction>2025/06/19 14:40:40.000.469,C:\Users\Administrador\Desktop\Domina Inglês\EXE\Unit1.pas=C:\Users\Administrador\Desktop\Domina Inglês\Units\TextoProcesso.pas</Transaction>
+    <Transaction>2025/06/19 15:31:03.000.155,=C:\Users\Administrador\Desktop\Domina Inglês\EXE\Unit1.pas</Transaction>
+    <Transaction>2025/06/19 15:31:20.000.725,C:\Users\Administrador\Desktop\Domina Inglês\Units\QuizResponde.pas=C:\Users\Administrador\Desktop\Domina Inglês\EXE\Unit1.pas</Transaction>
+  </Transactions>
+</BorlandProject>

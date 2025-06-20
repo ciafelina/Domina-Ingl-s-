@@ -1,0 +1,90 @@
+unit TextoProcesso;
+
+interface
+
+uses
+  System.SysUtils, System.Generics.Collections, System.RegularExpressions;
+
+type
+  TTextoProcesso = class
+    private
+      HashConsulta : THashSet<string>;
+      procedure MontaListaPalavras;
+
+    public
+      constructor Create;
+      function RetonaVocabulaio( const Texto: string ): TArray<string>;
+  end;
+
+implementation
+
+{ TTextoProcesso }
+
+constructor TTextoProcesso.Create;
+begin
+  inherited Create;
+  // Inicializa e constrói a lista de palavras a serem ignoradas
+  HashConsulta := THashSet<string>.Create;
+  MontaListaPalavras;
+end;
+
+procedure TTextoProcesso.MontaListaPalavras;
+begin
+  HashConsulta.AddRange([
+    'a', 'an', 'the', 'in', 'on', 'at', 'for', 'to', 'of', 'with', 'by', 'is', 'am', 'are',
+    'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did',
+    'and', 'but', 'or', 'so', 'if', 'that', 'it', 'he', 'she', 'they', 'we', 'you', 'i',
+    'me', 'my', 'his', 'her', 'its', 'our', 'your', 'their', 'them', 'this', 'these',
+    'that', 'those', 'from', 'as', 'into', 'up', 'out', 'over', 'under', 'again',
+    'further', 'then', 'once', 'here', 'there', 'when', 'where', 'why', 'how',
+    'all', 'any', 'both', 'each', 'few', 'more', 'most', 'other', 'some', 'such',
+    'no', 'nor', 'not', 'only', 'own', 'same', 'so', 'than', 'too', 'very', 's', 't',
+    'can', 'will', 'just', 'don', 'should', 'now'
+  ]);
+end;
+
+function TTextoProcesso.RetonaVocabulaio(const Texto: string): TArray<string>;
+var
+  xLimaTexto : string;
+  xPalavrasTexto, xPalavraUnicode: TList<string>;
+  xPalavra: string;
+begin
+  // 1. Limpeza do Texto:
+  //    - Converte para minúsculas.
+  //    - Usa uma Expressão Regular para remover tudo que NÃO for letra ou espaço em branco.
+  xLimaTexto := Texto.ToLower;
+  xLimaTexto := TRegEx.Replace(xLimaTexto, '[^a-z\s]', '');
+
+  // 2. Extração das Palavras:
+  //    - Divide o texto limpo em palavras individuais.
+  xPalavrasTexto := TList<string>.Create;
+
+  try
+    xPalavrasTexto.AddRange(xLimaTexto.Split([' '], TStringSplitOptions.ExcludeEmpty));
+
+    // 3. Filtragem e Remoção de Duplicatas
+    xPalavraUnicode := TList<string>.Create;
+    try
+      for xPalavra in xPalavrasTexto do
+      begin
+        // Se a palavra NÃO for uma "stop word" e ainda NÃO estiver na lista de palavras únicas...
+        if (not HashConsulta.Contains(xPalavra)) and (not xPalavraUnicode.Contains(xPalavra)) then
+        begin
+          xPalavraUnicode.Add(xPalavra); // ...adiciona ela.
+        end;
+      end;
+
+      // 4. Retorno:
+      //    - Converte a lista para um Array e retorna.
+      Result := xPalavraUnicode.ToArray;
+
+    finally
+      xPalavraUnicode.Free;
+    end;
+  finally
+    xPalavrasTexto.Free;
+  end;
+
+end;
+
+end.
