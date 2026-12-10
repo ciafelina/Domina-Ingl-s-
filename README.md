@@ -16,6 +16,14 @@ Domina Inglês é um aplicativo desktop para praticar vocabulário em inglês. A
 - Escolha entre três alternativas e receba feedback ao responder.
 - Acompanhe a quantidade de acertos ao longo do exercício.
 
+## Demo · Demonstração
+
+From a short English excerpt to a multiple-choice question, answer feedback, and the next word. The GIF was captured from a local build with a compatibility adjustment for Delphi 11.1.
+
+De um trecho em inglês à pergunta de múltipla escolha, ao feedback da resposta e à próxima palavra. O GIF foi capturado em uma compilação local com ajuste de compatibilidade para Delphi 11.1.
+
+![Domina Inglês: geração do quiz, resposta correta e avanço para a próxima palavra](docs/quiz-demo.gif)
+
 ## Run locally · Execução local
 
 **EN** — Open [DominaIngles.dproj](EXE/DominaIngles.dproj) in Delphi with FireMonkey, then build and run it. The [example vocabulary](Vocabulario/Vocabulario.txt) shows how words and translations are organized.
